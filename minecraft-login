@@ -1,0 +1,105 @@
+index.html<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Projekt logowania - styl Minecraft</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(#1b1b1b, #2e2e2e);
+    font-family: 'Press Start 2P', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background-color: #2d2d2d;
+    padding: 40px;
+    border: 5px solid #555;
+    box-shadow: 0 0 30px black;
+    text-align: center;
+    color: white;
+    width: 350px;
+}
+
+h2 {
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+input {
+    display: block;
+    margin: 20px auto;
+    padding: 12px;
+    width: 90%;
+    background: #3b3b3b;
+    border: 3px solid #777;
+    color: white;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+}
+
+button {
+    padding: 15px;
+    width: 100%;
+    background: #4CAF50;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+}
+
+button:hover {
+    background: #45a049;
+}
+
+label {
+    font-size: 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Minecraft Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <label>
+        <input type="checkbox" onclick="togglePassword()"> Show Password
+    </label>
+
+    <br><br>
+    <button onclick="login()">Login</button>
+</div>
+
+<script>
+function togglePassword() {
+    const pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+function login() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if(username === "" || password === "") {
+        alert("Wpisz login i hasło!");
+        return;
+    }
+
+    alert("To tylko projekt szkolny 🙂\nWpisany login: " + username + "\nWpisane hasło: " + password);
+
+    console.log("Login:", username);
+    console.log("Hasło:", password);
+}
+</script>
+
+</body>
+</html>
